@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValHala</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#090909;color:white;
+font-family:Tahoma,Arial,sans-serif;padding:20px
+}
+header{text-align:center;padding:22px}
+.logo{font-size:34px;color:#e7bd58;font-weight:bold}
+.sub{color:#aaa;font-size:12px}
+.card{
+background:#171717;border:1px solid #40351f;
+border-radius:18px;padding:20px;margin:15px 0
+}
+h2{color:#e7bd58;font-size:19px}
+.balance{font-size:25px;color:#e7bd58}
+button{
+width:100%;padding:15px;border:0;
+border-radius:12px;background:#d6ad4d;
+color:#111;font-weight:bold;font-size:16px;
+margin-top:12px
+}
+.game{
+text-align:center;background:#171717;
+padding:25px;border-radius:20px
+}
+.rocket{font-size:65px;margin:20px}
+small{color:#999}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑 ValHala</div>
+<div class="sub">WELCOME TO VALHALA</div>
+</header>
+
+<div class="card">
+<h2>💰 کیف پول من</h2>
+<div class="balance" id="balance">1000 امتیاز آزمایشی</div>
+<small>نسخه آزمایشی - بدون پول واقعی</small>
+</div>
+
+<div class="game">
+<h2>🚀 بازی موشک</h2>
+<div class="rocket" id="rocket">🚀</div>
+<div id="status">آماده شروع بازی هستی؟</div>
+<div class="balance" id="multiplier">1.00x</div>
+<button onclick="startGame()" id="play">شروع بازی آزمایشی</button>
+<button onclick="cashOut()" id="stop" style="display:none">توقف بازی</button>
+</div>
+
+<div class="card">
+<h2>🛍️ فروشگاه ValHala</h2>
+<p>⭐ تلگرام استارز</p>
+<p>🎁 گیفت و NFT</p>
+<p>💎 خدمات TON</p>
+<p>👥 خدمات تلگرام</p>
+</div>
+
+<footer style="text-align:center;color:#888;padding:20px">
+👑 VALHALA © 2026
+</footer>
+
+<script>
+let balance=1000;
+let multiplier=1;
+let timer=null;
+let playing=false;
+
+function startGame(){
+if(playing)return;
+playing=true;
+multiplier=1;
+document.getElementById('play').style.display='none';
+document.getElementById('stop').style.display='block';
+document.getElementById('status').innerText='موشک در حال پرواز است!';
+timer=setInterval(()=>{
+multiplier+=0.05;
+document.getElementById('multiplier').innerText=
+multiplier.toFixed(2)+'x';
+},300);
+}
+
+function cashOut(){
+if(!playing)return;
+clearInterval(timer);
+playing=false;
+document.getElementById('status').innerText=
+'بازی آزمایشی متوقف شد!';
+document.getElementById('play').style.display='block';
+document.getElementById('stop').style.display='none';
+document.getElementById('rocket').innerText='🚀';
+}
+</script>
+</body>
+</html>
